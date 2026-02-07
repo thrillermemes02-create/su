@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise Day - My Promises to You, Chitti</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a237e 0%, #311b92 30%, #4a148c 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .promise-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.05) 2px, transparent 2px),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.05) 2px, transparent 2px);
+            background-size: 100px 100px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .starry-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            opacity: 0.2;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            margin-bottom: 40px;
+            padding: 30px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #7c4dff, #448aff, #7c4dff);
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            background: linear-gradient(45deg, #7c4dff, #448aff, #00e5ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            color: #bbdefb;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        
+        .heart-icon {
+            color: #ff4081;
+            animation: heartBeat 1.5s infinite;
+            display: inline-block;
+            font-size: 2.5rem;
+            margin: 0 10px;
+        }
+        
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            10% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            30% { transform: scale(1.2); }
+            40% { transform: scale(1); }
+        }
+        
+        .message-box {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .message {
+            font-size: 1.4rem;
+            line-height: 1.9;
+            margin-bottom: 25px;
+            text-align: left;
+            padding: 0 20px;
+            color: #e3f2fd;
+        }
+        
+        .highlight {
+            color: #ffcc00;
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ffcc00;
+            text-align: right;
+            margin-top: 30px;
+            text-shadow: 0 0 15px rgba(255, 204, 0, 0.7);
+        }
+        
+        .promises-section {
+            margin: 50px 0;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            border: 2px solid rgba(124, 77, 255, 0.3);
+        }
+        
+        .promises-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            background: linear-gradient(45deg, #7c4dff, #448aff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 30px;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .promises-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            padding: 25px;
+        }
+        
+        .promise-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .promise-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #7c4dff, #448aff);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .promise-card:hover::before {
+            opacity: 1;
+        }
+        
+        .promise-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: #7c4dff;
+            background: rgba(124, 77, 255, 0.15);
+        }
+        
+        .promise-card.selected {
+            transform: scale(0.98);
+            background: rgba(124, 77, 255, 0.2);
+            border-color: #ffcc00;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .promise-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #7c4dff;
+        }
+        
+        .promise-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(124, 77, 255, 0.3);
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .promise-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #e3f2fd;
+        }
+        
+        .promise-detail {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: #e3f2fd;
+            font-size: 1.4rem;
+            line-height: 1.7;
+            border: 2px solid rgba(255, 204, 0, 0.5);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .eternal-promise-section {
+            margin: 50px 0;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            border: 2px solid rgba(255, 204, 0, 0.3);
+        }
+        
+        .eternal-btn {
+            background: linear-gradient(135deg, #ffcc00 0%, #ff9800 100%);
+            color: #311b92;
+            border: none;
+            padding: 22px 50px;
+            font-size: 1.6rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 25px rgba(255, 204, 0, 0.4);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .eternal-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .eternal-btn:hover::before {
+            left: 100%;
+        }
+        
+        .eternal-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(255, 204, 0, 0.6);
+        }
+        
+        .eternal-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .eternal-content {
+            display: none;
+            margin-top: 40px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: #e3f2fd;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1.2s ease;
+            border: 2px solid rgba(124, 77, 255, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .eternal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #ffcc00;
+            margin-bottom: 30px;
+        }
+        
+        .eternal-heart {
+            font-size: 6rem;
+            margin: 30px 0;
+            animation: eternalPulse 3s infinite ease-in-out;
+            filter: drop-shadow(0 5px 15px rgba(255, 204, 0, 0.7));
+        }
+        
+        @keyframes eternalPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        
+        .seal-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .promise-seal {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, #ffcc00, #ff9800);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #311b92;
+            box-shadow: 0 10px 30px rgba(255, 204, 0, 0.5);
+            border: 5px solid #fff;
+            animation: sealRotate 10s infinite linear;
+        }
+        
+        @keyframes sealRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .stars-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .star {
+            font-size: 2.5rem;
+            animation: starTwinkle 2s infinite;
+        }
+        
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        footer {
+            margin-top: 50px;
+            padding: 25px;
+            font-size: 1.1rem;
+            color: #bbdefb;
+            opacity: 0.9;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 900px) {
+            .promises-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .promises-title {
+                font-size: 2.2rem;
+            }
+            
+            .message {
+                font-size: 1.2rem;
+                padding: 0 10px;
+            }
+            
+            .promises-container {
+                padding: 20px;
+                gap: 20px;
+            }
+            
+            .promise-card {
+                padding: 25px;
+                min-height: 200px;
+            }
+            
+            .eternal-heart {
+                font-size: 4.5rem;
+            }
+            
+            .eternal-title {
+                font-size: 2.5rem;
+            }
+            
+            .promise-seal {
+                width: 120px;
+                height: 120px;
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .promise-card {
+                min-height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background elements -->
+    <div class="promise-bg"></div>
+    <div class="starry-bg"></div>
+    
+    <!-- Floating hearts -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Happy Promise Day, Chitti! <span class="heart-icon">❤</span></h1>
+            <p class="subtitle">A day to make promises that will last forever</p>
+            <p class="subtitle">My promises to you are written in the stars</p>
+        </header>
+        
+        <div class="message-box">
+            <p class="message">
+                My Beloved <span class="highlight">Chitti</span>,<br><br>
+                On this special Promise Day, I want to make you promises that come from the deepest corners of my heart. Promises that aren't just words, but commitments that will guide my actions every single day.
+                <br><br>
+                Each promise I make to you today is a stepping stone towards building our beautiful future together. They are the foundation upon which our love will grow stronger, deeper, and more meaningful with each passing day.
+                <br><br>
+                I don't just promise you today, I promise you forever. Through sunshine and storms, through laughter and tears, through all the adventures that life has in store for us.
+            </p>
+            <div class="signature">Yours forever and always</div>
+        </div>
+        
+        <div class="promises-section">
+            <h2 class="promises-title">My Promises to You</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 30px; color: #bbdefb;">
+                Click on each promise to read it in detail
+            </p>
+            
+            <div class="promises-container" id="promisesContainer">
+                <!-- Promise cards will be added by JavaScript -->
+            </div>
+            
+            <div class="promise-detail" id="promiseDetail">
+                <!-- Promise detail will appear here when card is clicked -->
+            </div>
+        </div>
+        
+        <div class="eternal-promise-section">
+            <h2 style="font-size: 2.2rem; margin-bottom: 20px; color: #ffcc00;">
+                My Eternal Promise 
+                <i class="fas fa-star" style="color: #448aff;"></i>
+            </h2>
+            <p style="font-size: 1.3rem; margin-bottom: 30px; color: #bbdefb;">
+                Ready for the most important promise of all?
+            </p>
+            
+            <button class="eternal-btn" id="eternalBtn">
+                <i class="fas fa-gem"></i> My Forever Promise <i class="fas fa-gem"></i>
+            </button>
+            
+            <div class="eternal-content" id="eternalContent">
+                <h3 class="eternal-title">My Eternal Promise to You, Chitti</h3>
+                <div class="eternal-heart">💖</div>
+                
+                <div style="font-size: 1.6rem; line-height: 1.7; margin: 30px 0; color: #e3f2fd;">
+                    My dearest Chitti,<br>
+                    Beyond all the specific promises, I make you one eternal promise that encompasses everything:
+                </div>
+                
+                <div style="background: rgba(255, 204, 0, 0.2); padding: 25px; border-radius: 20px; margin: 30px 0; border-left: 5px solid #ffcc00;">
+                    <h3 style="font-size: 2rem; margin-bottom: 20px; color: #ffcc00;">
+                        <i class="fas fa-heart"></i> My Eternal Vow <i class="fas fa-heart"></i>
+                    </h3>
+                    <p style="font-size: 1.5rem; line-height: 1.6; color: #fff;">
+                        <strong>I promise to love you today, tomorrow, and forever.</strong> 
+                        I promise to choose you every single day, to be your safe place, 
+                        your biggest supporter, and your lifelong partner. 
+                        I promise that no matter what life brings, my love for you will remain constant and true.
+                    </p>
+                    <p style="font-size: 1.4rem; margin-top: 20px; color: #e3f2fd;">
+                        This promise is written in my heart and sealed with all my love.
+                    </p>
+                </div>
+                
+                <div class="seal-container">
+                    <div class="promise-seal">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                
+                <div class="stars-container">
+                    <div class="star">⭐</div>
+                    <div class="star">🌟</div>
+                    <div class="star">💫</div>
+                    <div class="star">✨</div>
+                    <div class="star">⭐</div>
+                    <div class="star">🌟</div>
+                </div>
+                
+                <div style="margin-top: 40px; padding: 25px; background: rgba(124, 77, 255, 0.2); border-radius: 15px; border: 2px solid #7c4dff;">
+                    <p style="font-size: 1.5rem; color: #ffcc00;">
+                        <i class="fas fa-star" style="color: #448aff;"></i> 
+                        <strong>You have my heart, today and always, Chitti!</strong> 
+                        <i class="fas fa-star" style="color: #448aff;"></i>
+                    </p>
+                    <p style="font-size: 1.3rem; margin-top: 15px; color: #e3f2fd;">
+                        May our promises today become the beautiful reality of our tomorrows.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Made with eternal love for Chitti - my forever promise</p>
+            <p>Promise Day 2026 | These promises are written in the stars</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const promisesContainer = document.getElementById('promisesContainer');
+            const promiseDetail = document.getElementById('promiseDetail');
+            const eternalBtn = document.getElementById('eternalBtn');
+            const eternalContent = document.getElementById('eternalContent');
+            const floatingHearts = document.getElementById('floatingHearts');
+            
+            // Promises data
+            const promises = [
+                {
+                    icon: "🤗",
+                    title: "Promise to Always Support You",
+                    shortText: "I will always be your biggest supporter",
+                    detail: "I promise to always support your dreams, celebrate your successes, and stand by you through every challenge. Your aspirations will always matter to me as much as they matter to you."
+                },
+                {
+                    icon: "💖",
+                    title: "Promise to Love You Unconditionally",
+                    shortText: "My love for you will know no conditions",
+                    detail: "I promise to love you unconditionally - not just on your best days, but especially on your difficult ones. My love isn't based on perfection, but on the beautiful person you are."
+                },
+                {
+                    icon: "👂",
+                    title: "Promise to Always Listen",
+                    shortText: "I will always be there to listen",
+                    detail: "I promise to always lend you my ear, whether you want to share your joys, fears, dreams, or just the simple stories of your day. Your words will always matter to me."
+                },
+                {
+                    icon: "🤝",
+                    title: "Promise to Respect You",
+                    shortText: "I will always respect you and your choices",
+                    detail: "I promise to always respect you as an individual, your decisions, your boundaries, and your journey. Your autonomy and freedom will always be sacred to me."
+                },
+                {
+                    icon: "😊",
+                    title: "Promise to Make You Smile",
+                    shortText: "I will always try to bring joy to your life",
+                    detail: "I promise to do everything in my power to bring happiness into your life. Your smile will always be my greatest reward and your laughter my favorite sound."
+                },
+                {
+                    icon: "🛡️",
+                    title: "Promise to Protect Your Heart",
+                    shortText: "I will always protect and cherish your heart",
+                    detail: "I promise to guard your heart as if it were my own. I will never intentionally hurt you, and I will always strive to be worthy of the love you've given me."
+                },
+                {
+                    icon: "🌱",
+                    title: "Promise to Grow With You",
+                    shortText: "We will grow and evolve together",
+                    detail: "I promise to grow with you, not apart from you. As we both change and evolve over time, I promise that our love will adapt and strengthen with each new phase of our lives."
+                },
+                {
+                    icon: "🏠",
+                    title: "Promise to Build a Home With You",
+                    shortText: "I want to build a life and home with you",
+                    detail: "I promise to work with you to build a home filled with love, laughter, understanding, and warmth. A place where both of us can always find comfort and peace."
+                }
+            ];
+            
+            // Create promise cards
+            promises.forEach((promise, index) => {
+                const promiseCard = document.createElement('div');
+                promiseCard.className = 'promise-card';
+                promiseCard.innerHTML = `
+                    <div class="promise-number">${index + 1}</div>
+                    <div class="promise-icon">${promise.icon}</div>
+                    <h3 style="color: #ffcc00; margin-bottom: 15px; font-size: 1.4rem;">${promise.title}</h3>
+                    <p class="promise-text">${promise.shortText}</p>
+                `;
+                promiseCard.dataset.detail = promise.detail;
+                promiseCard.dataset.index = index;
+                
+                // Add click event
+                promiseCard.addEventListener('click', function() {
+                    // Reset all promise cards
+                    document.querySelectorAll('.promise-card').forEach(card => {
+                        card.classList.remove('selected');
+                    });
+                    
+                    // Mark this card as selected
+                    this.classList.add('selected');
+                    
+                    // Show detail
+                    promiseDetail.innerHTML = `
+                        <h3 style="color: #ffcc00; margin-bottom: 20px; font-family: 'Playfair Display', serif;">
+                            ${promises[index].title}
+                        </h3>
+                        <p>${promises[index].detail}</p>
+                        <div style="margin-top: 25px; font-size: 2rem; color: #7c4dff;">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                    `;
+                    promiseDetail.style.display = 'block';
+                    
+                    // Create promise particles
+                    createPromiseParticles(this);
+                    
+                    // Scroll to detail
+                    promiseDetail.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
+                
+                promisesContainer.appendChild(promiseCard);
+            });
+            
+            // Create floating hearts
+            function createFloatingHearts() {
+                const hearts = ['❤️', '💖', '💕', '💗', '💓', '💘'];
+                
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                        heart.style.position = 'fixed';
+                        heart.style.color = ['#ff4081', '#7c4dff', '#448aff'][Math.floor(Math.random() * 3)];
+                        heart.style.fontSize = Math.random() * 25 + 15 + 'px';
+                        heart.style.left = Math.random() * 100 + 'vw';
+                        heart.style.top = '100vh';
+                        heart.style.zIndex = '0';
+                        heart.style.pointerEvents = 'none';
+                        heart.style.opacity = '0.6';
+                        floatingHearts.appendChild(heart);
+                        
+                        // Animate heart
+                        const animation = heart.animate([
+                            { transform: 'translateY(0) rotate(0deg)', opacity: 0.6 },
+                            { transform: `translateY(-${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                        ], {
+                            duration: Math.random() * 6000 + 5000,
+                            easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                        });
+                        
+                        // Remove heart after animation
+                        animation.onfinish = () => {
+                            heart.remove();
+                        };
+                    }, i * 500);
+                }
+            }
+            
+            // Start creating floating hearts
+            createFloatingHearts();
+            setInterval(createFloatingHearts, 10000);
+            
+            // Create promise particles
+            function createPromiseParticles(element) {
+                const rect = element.getBoundingClientRect();
+                const symbols = ['❤️', '💖', '⭐', '🌟', '✨'];
+                
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => {
+                        const particle = document.createElement('div');
+                        particle.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+                        particle.style.position = 'fixed';
+                        particle.style.color = ['#ff4081', '#7c4dff', '#ffcc00'][Math.floor(Math.random() * 3)];
+                        particle.style.fontSize = Math.random() * 20 + 15 + 'px';
+                        particle.style.left = (rect.left + rect.width/2) + 'px';
+                        particle.style.top = (rect.top + rect.height/2) + 'px';
+                        particle.style.zIndex = '9999';
+                        particle.style.pointerEvents = 'none';
+                        particle.style.opacity = '0';
+                        document.body.appendChild(particle);
+                        
+                        // Animate particle
+                        const angle = Math.random() * Math.PI * 2;
+                        const distance = Math.random() * 80 + 40;
+                        const targetX = Math.cos(angle) * distance;
+                        const targetY = Math.sin(angle) * distance;
+                        
+                        const fadeIn = particle.animate([
+                            { 
+                                opacity: 0, 
+                                transform: 'translate(0, 0) scale(0.5)' 
+                            },
+                            { 
+                                opacity: 1, 
+                                transform: `translate(${targetX}px, ${targetY}px) scale(1.2)` 
+                            },
+                            { 
+                                opacity: 0, 
+                                transform: `translate(${targetX * 1.5}px, ${targetY * 1.5}px) scale(0.5)` 
+                            }
+                        ], {
+                            duration: Math.random() * 1200 + 800,
+                            easing: 'ease-out'
+                        });
+                        
+                        // Remove particle after animation
+                        fadeIn.onfinish = () => {
+                            particle.remove();
+                        };
+                    }, i * 100);
+                }
+            }
+            
+            // Reveal eternal content when button is clicked
+            eternalBtn.addEventListener('click', function() {
+                eternalContent.style.display = 'block';
+                eternalBtn.style.display = 'none';
+                
+                // Create star shower
+                createStarShower();
+                
+                // Scroll to eternal content
+                eternalContent.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+            
+            // Create star shower
+            function createStarShower() {
+                const stars = ['⭐', '🌟', '💫', '✨', '☀️'];
+                
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        const star = document.createElement('div');
+                        star.innerHTML = stars[Math.floor(Math.random() * stars.length)];
+                        star.style.position = 'fixed';
+                        star.style.color = ['#ffcc00', '#ff9800', '#fff'][Math.floor(Math.random() * 3)];
+                        star.style.fontSize = Math.random() * 30 + 20 + 'px';
+                        star.style.left = Math.random() * 100 + 'vw';
+                        star.style.top = '-50px';
+                        star.style.zIndex = '9998';
+                        star.style.pointerEvents = 'none';
+                        document.body.appendChild(star);
+                        
+                        // Animate star falling
+                        const fall = star.animate([
+                            { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                            { transform: `translateY(${window.innerHeight + 50}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                        ], {
+                            duration: Math.random() * 4000 + 3000,
+                            easing: 'cubic-bezier(0.55, 0.085, 0.68, 0.53)'
+                        });
+                        
+                        // Remove star after animation
+                        fall.onfinish = () => {
+                            star.remove();
+                        };
+                    }, i * 150);
+                }
+            }
+            
+            // Auto-select first promise after a delay
+            setTimeout(() => {
+                const firstPromise = document.querySelector('.promise-card');
+                if (firstPromise) {
+                    firstPromise.click();
+                }
+            }, 2000);
+            
+            // Add a pulsing animation to the eternal button
+            setInterval(() => {
+                if (eternalBtn.style.display !== 'none') {
+                    eternalBtn.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        eternalBtn.style.transform = 'scale(1)';
+                    }, 500);
+                }
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
